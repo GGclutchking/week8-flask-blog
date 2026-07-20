@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile
+{% endblock %}
+
+
+{% block content %}
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h2>
+            Profile
+        </h2>
+
+
+        <hr>
+
+
+        <h4>
+            Username:
+        </h4>
+
+        <p>
+            {{ current_user.username }}
+        </p>
+
+
+        <h4>
+            Email:
+        </h4>
+
+        <p>
+            {{ current_user.email }}
+        </p>
+
+
+        <h4>
+            My Posts:
+        </h4>
+
+
+        {% for post in current_user.posts %}
+
+            <div class="mb-2">
+
+                <a href="{{ url_for('posts.post', post_id=post.id) }}">
+                    {{ post.title }}
+                </a>
+
+            </div>
+
+
+        {% else %}
+
+            <p>
+                You have no posts yet.
+            </p>
+
+
+        {% endfor %}
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,129 @@
+    {% extends "base.html" %}
+
+{% block title %}
+{{ post.title }}
+{% endblock %}
+
+
+{% block content %}
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <h1>
+            {{ post.title }}
+        </h1>
+
+
+        <p class="text-muted">
+            By {{ post.author.username }}
+            |
+            {{ post.date_posted.strftime('%Y-%m-%d') }}
+        </p>
+
+
+        <p>
+            {{ post.content }}
+        </p>
+
+
+        {% if current_user == post.author %}
+
+            <a class="btn btn-warning"
+               href="{{ url_for('posts.edit_post', post_id=post.id) }}">
+                Edit
+            </a>
+
+
+            <form action="{{ url_for('posts.delete_post', post_id=post.id) }}"
+                  method="POST"
+                  style="display:inline;">
+
+                <button class="btn btn-danger">
+                    Delete
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<h3>
+    Comments
+</h3>
+
+
+{% if current_user.is_authenticated %}
+
+<form method="POST"
+      action="{{ url_for('comments.add_comment', post_id=post.id) }}">
+
+    {{ form.hidden_tag() }}
+
+    {{ form.content(
+        class="form-control",
+        placeholder="Write a comment..."
+    ) }}
+
+    <br>
+
+    {{ form.submit(
+        class="btn btn-primary"
+    ) }}
+
+</form>
+
+<br>
+
+{% endif %}
+
+
+
+{% for comment in post.comments %}
+
+<div class="card mb-2">
+
+    <div class="card-body">
+
+        <strong>
+            {{ comment.comment_author.username }}
+        </strong>
+
+        <p>
+            {{ comment.content }}
+        </p>
+
+
+        {% if current_user == comment.comment_author %}
+
+        <form method="POST"
+              action="{{ url_for('comments.delete_comment', comment_id=comment.id) }}">
+
+            <button class="btn btn-sm btn-danger">
+                Delete
+            </button>
+
+        </form>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+{% else %}
+
+<p>
+    No comments yet.
+</p>
+
+{% endfor %}
+
+
+{% endblock %}
